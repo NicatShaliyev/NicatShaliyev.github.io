@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore Nijat Shaliyev's interactive field log and learning route.">
+    <meta name="theme-color" content="#101923">
+    <title>About & Field Log — Nijat Shaliyev</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body data-page="about">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-brand" href="index.html" aria-label="Nijat Shaliyev home">
+                <span class="brand-mark" aria-hidden="true">NS</span>
+                <span>Nijat Shaliyev</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="about.html" aria-current="page">About</a>
+                <a class="nav-link" href="projects.html">Projects</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="content-container page-main">
+        <section class="page-intro" aria-labelledby="about-title">
+            <p class="eyebrow"><span class="eyebrow-index">FIELD GUIDE 02</span> / ABOUT THE PLAYER</p>
+            <h1 id="about-title">A route shaped<br>by <span class="text-accent">curiosity.</span></h1>
+            <p class="page-lede">I’m Nijat Shaliyev (Nicat Şaliyev on my CV), a first-year Computer Science student at ADA University. Olympiad programming is part of my story; SITE 1101 has brought digital logic, AI education, and robotics into the same project notebook. This field log tracks the work, results, and next things I want to learn.</p>
+        </section>
+
+        <section class="field-log" aria-labelledby="field-log-title">
+            <div class="field-log-heading">
+                <div>
+                    <p class="eyebrow">INTERACTIVE ABOUT PAGE</p>
+                    <h2 id="field-log-title">Choose a field note.</h2>
+                    <p class="field-log-hint">Open each note, then log it to collect experience points.</p>
+                </div>
+                <aside class="xp-panel" aria-label="Field log progress">
+                    <span class="xp-label">FIELD LOG XP</span>
+                    <span class="xp-value" id="xp-value">0 <small>/ 3</small></span>
+                    <div class="progress-track" id="progress-track" role="progressbar" aria-label="Field notes completed" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+                        <span id="progress-fill"></span>
+                    </div>
+                    <span class="rank-label" id="rank-label" aria-live="polite">Rank: New Explorer</span>
+                </aside>
+            </div>
+
+            <div class="quest-list">
+                <details class="quest-card" data-mission="systems">
+                    <summary>
+                        <span class="quest-number">01</span>
+                        <span class="quest-title-wrap"><span class="quest-category">THE STARTING POINT</span><span class="quest-title">Learn to see the system</span></span>
+                        <span class="quest-status" data-status>UNREAD</span>
+                        <span class="quest-chevron" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="quest-content">
+                        <p>SITE 1101 gave me a way to connect ideas in information systems with practical work. I’m using this portfolio to keep those class projects together and make the process visible.</p>
+                        <button class="button button-small" type="button" data-log-mission>Log this note <span aria-hidden="true">+1 XP</span></button>
+                    </div>
+                </details>
+
+                <details class="quest-card" data-mission="experiments">
+                    <summary>
+                        <span class="quest-number">02</span>
+                        <span class="quest-title-wrap"><span class="quest-category">THE EXPERIMENTS</span><span class="quest-title">Move between ideas</span></span>
+                        <span class="quest-status" data-status>UNREAD</span>
+                        <span class="quest-chevron" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="quest-content">
+                        <p>My first three project videos cover different ground: logic gates, an Hour of AI, and a Mindstorms robotics project. I like that each one asks for a different way to think and explain an idea.</p>
+                        <a class="text-link inline-link" href="projects.html">Visit the project board <span aria-hidden="true">→</span></a>
+                        <button class="button button-small" type="button" data-log-mission>Log this note <span aria-hidden="true">+1 XP</span></button>
+                    </div>
+                </details>
+
+                <details class="quest-card" data-mission="next">
+                    <summary>
+                        <span class="quest-number">03</span>
+                        <span class="quest-title-wrap"><span class="quest-category">THE NEXT CHECKPOINT</span><span class="quest-title">Keep the map unfinished</span></span>
+                        <span class="quest-status" data-status>UNREAD</span>
+                        <span class="quest-chevron" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="quest-content">
+                        <p>I’m still learning how software, hardware, and people fit together. The next checkpoint is to keep asking better questions, build a small test, and share what I learn.</p>
+                        <button class="button button-small" type="button" data-log-mission>Log this note <span aria-hidden="true">+1 XP</span></button>
+                    </div>
+                </details>
+            </div>
+            <p class="game-feedback" id="game-feedback" role="status" aria-live="polite">Your field log is ready. Progress lasts for this visit.</p>
+        </section>
+
+        <section class="profile-section" aria-labelledby="profile-title">
+            <div class="profile-heading">
+                <p class="eyebrow"><span class="eyebrow-index">PLAYER PROFILE</span> / REAL-WORLD CHECKPOINTS</p>
+                <h2 id="profile-title">The route so far.</h2>
+                <p>Milestones, team experiences, and tools I’ve been learning to use.</p>
+            </div>
+
+            <div class="profile-grid">
+                <article class="profile-card education-card">
+                    <p class="profile-card-label">EDUCATION</p>
+                    <div class="profile-entry">
+                        <div class="profile-entry-heading">
+                            <h3>Firuz Bayramov School No. 22</h3>
+                            <span>SEP 2015 — JUN 2026</span>
+                        </div>
+                        <p class="profile-entry-detail">Secondary education</p>
+                        <p>Completed grade 9 with 267 points and an honors certificate; graduated with a 5.0 / 5.0 academic record.</p>
+                    </div>
+                    <div class="profile-entry">
+                        <div class="profile-entry-heading">
+                            <h3>ADA University</h3>
+                            <span>SEP 2026 — PRESENT</span>
+                        </div>
+                        <p class="profile-entry-detail">BSc, Computer Science</p>
+                        <p>Admitted through olympiad achievements on a state-funded, competition-exempt place.</p>
+                    </div>
+                </article>
+
+                <article class="profile-card">
+                    <p class="profile-card-label">OLYMPIADS & RECOGNITION</p>
+                    <ul class="achievement-list">
+                        <li><strong>Bronze · Selection Round</strong><span>FISO Mathematics · 2023</span></li>
+                        <li><strong>Silver · Global Final</strong><span>FISO Mathematics · Dubai, UAE · 2024</span></li>
+                        <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2025</span></li>
+                        <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2026</span></li>
+                        <li><strong>International round</strong><span>Asia-Pacific Informatics Olympiad (APIO) · 2026</span></li>
+                        <li><strong>Silver</strong><span>ICPC Azerbaijan Qualification · ADA University team · 2026</span></li>
+                        <li><strong>Educator Badge</strong><span>Hour of AI · 2026</span></li>
+                    </ul>
+                </article>
+
+                <article class="profile-card">
+                    <p class="profile-card-label">EXPERIENCE & COMMUNITY</p>
+                    <div class="profile-entry">
+                        <div class="profile-entry-heading">
+                            <h3>ICPC World Finals</h3>
+                            <span>2025</span>
+                        </div>
+                        <p class="profile-entry-detail">Volunteer · Baku</p>
+                        <p>Provided event organization and technical support at the international programming competition.</p>
+                    </div>
+                    <div class="profile-entry">
+                        <div class="profile-entry-heading">
+                            <h3>Hour of AI Education Program</h3>
+                            <span>NOV 2026</span>
+                        </div>
+                        <p class="profile-entry-detail">Team Leader</p>
+                        <p>Led a four-person student team, prepared learning materials, and coordinated with school administration.</p>
+                    </div>
+                </article>
+
+                <article class="profile-card skills-card">
+                    <p class="profile-card-label">SKILL TREE</p>
+                    <h3>Tools & topics</h3>
+                    <div class="skill-group">
+                        <h4>Languages</h4>
+                        <p>C++, Python, JavaScript, HTML5, CSS3</p>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Algorithms & data structures</h4>
+                        <p>Dynamic programming (bitmask and digit DP), segment trees, DSU, meet-in-the-middle</p>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Web & engineering</h4>
+                        <p>FastAPI, REST APIs, JSON, Git/GitHub, LEGO MINDSTORMS EV3, digital electronics and breadboards</p>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Tools</h4>
+                        <p>VS Code, PyCharm, Code::Blocks, MinGW/MSYS2, Microsoft Excel</p>
+                    </div>
+                    <div class="language-row">
+                        <span><strong>Azerbaijani</strong>Native</span>
+                        <span><strong>English</strong>Advanced · academic and technical</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="copyright">© 2026 Nijat Shaliyev <span>·</span> Made while learning.</p>
+            <nav class="footer-links" aria-label="Social links">
+                <a href="https://github.com/NicatShaliyev/NicatShaliyev.github.io" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/in/nijat-shaliyev-200751280/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
