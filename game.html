@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Play a command-line mini game to unlock Nijat Shaliyev's interactive CV.">
+    <meta name="description" content="Explore a voxel-style memory game and unlock Nijat Shaliyev's CV memories in chronological order.">
     <meta name="theme-color" content="#101923">
     <title>Interactive CV — Nijat Shaliyev</title>
     <link rel="icon" type="image/png" href="assets/images/icon.png">
@@ -33,24 +33,24 @@
 
     <main id="main-content" class="content-container page-main game-page">
         <section class="page-intro game-intro" aria-labelledby="game-title">
-            <p class="eyebrow"><span class="eyebrow-index">INTERACTIVE CV 04</span> / COMMAND LINE</p>
-            <h1 id="game-title">Rebuild the<br><span class="text-accent">profile file.</span></h1>
-            <p class="page-lede">A few commands unlock fragments of my CV. Type anything into the terminal and it will appear as code, but only the active challenge command earns XP. Nothing you type is executed.</p>
+            <p class="eyebrow"><span class="eyebrow-index">INTERACTIVE CV 04</span> / MEMORY QUEST</p>
+            <h1 id="game-title">Break blocks.<br><span class="text-accent">Unlock memories.</span></h1>
+            <p class="page-lede">Explore a little voxel world, find the glowing memory block, and break it to uncover a moment from my journey. Memories unlock in chronological order.</p>
         </section>
 
         <div class="game-layout">
-            <section class="game-console" aria-labelledby="console-title">
+            <section class="game-console" aria-labelledby="memory-title">
                 <div class="game-overview">
                     <div class="active-challenge" aria-live="polite">
-                        <p class="challenge-kicker" id="challenge-number">CHALLENGE 01 / 03</p>
-                        <h2 id="challenge-title">Boot the archive</h2>
-                        <p id="challenge-instruction">Initialize the profile archive to reveal the education record.</p>
-                        <span class="command-chip">COMMAND <code id="challenge-command">init</code></span>
+                        <p class="challenge-kicker" id="memory-stage">MEMORY 01 / 08</p>
+                        <h2 id="memory-title">Find the glowing block</h2>
+                        <p id="memory-instruction">Move beside the memory block, then break it to reveal the first memory.</p>
+                        <span class="command-chip">CONTROLS <code>WASD / arrows · E</code></span>
                     </div>
                     <aside class="xp-panel game-xp" aria-label="Game progress">
                         <span class="xp-label">EXPERIENCE POINTS</span>
-                        <span class="xp-value"><span id="xp-earned">0</span> <small>/ 30</small></span>
-                        <div class="progress-track" id="progress-track" role="progressbar" aria-label="CV fragments unlocked" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+                        <span class="xp-value"><span id="xp-earned">0</span> <small>/ 80</small></span>
+                        <div class="progress-track" id="progress-track" role="progressbar" aria-label="Memories unlocked" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0">
                             <span id="progress-fill"></span>
                         </div>
                         <span class="rank-label" id="rank-label">Rank: Archive Guest</span>
@@ -58,115 +58,106 @@
                     </aside>
                 </div>
 
-                <div class="terminal-window">
-                    <div class="terminal-topbar">
-                        <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <h2 id="console-title">nijat@portfolio: ~/cv-archive</h2>
-                        <span class="terminal-online">LOCAL SESSION</span>
+                <div class="voxel-world-panel">
+                    <div class="world-topbar">
+                        <span>WORLD 01 <i aria-hidden="true">/</i> THE MEMORY TRAIL</span>
+                        <span id="world-counter">0 / 8 FOUND</span>
                     </div>
-                    <div class="terminal-body">
-                        <div class="terminal-log" id="terminal-log" role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions">
-                            <p class="terminal-welcome">Archive locked. Type <code>help</code> to see available commands.</p>
+                    <canvas id="memory-world" width="960" height="512" tabindex="0" role="application" aria-label="Interactive voxel memory world. Use WASD or arrow keys to move and E or Space to break the glowing block."></canvas>
+                    <div class="world-controls">
+                        <div class="world-instructions">
+                            <p>Move with <kbd>WASD</kbd> or <kbd>↑ ↓ ← →</kbd>. Get next to the glowing block and press <kbd>E</kbd> or <kbd>Space</kbd>.</p>
+                            <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Mute game sound effects">Sound: On</button>
                         </div>
-                        <form class="terminal-form" id="terminal-form">
-                            <label class="sr-only" for="terminal-input">Type a command or text</label>
-                            <div class="terminal-input-row">
-                                <span class="terminal-prompt" aria-hidden="true">guest@cv:~$</span>
-                                <input id="terminal-input" name="command" type="text" placeholder="Type a command..." autocomplete="off" autocapitalize="off" spellcheck="false">
-                                <button class="terminal-run" type="submit">Run <span aria-hidden="true">↵</span></button>
-                            </div>
-                            <p class="terminal-help">Try <code>help</code>, or enter the active challenge command above.</p>
-                        </form>
+                        <div class="control-pad" role="group" aria-label="Touch controls">
+                            <button class="move-control move-up" type="button" data-move="0,-1" aria-label="Move up">↑</button>
+                            <button class="move-control move-left" type="button" data-move="-1,0" aria-label="Move left">←</button>
+                            <button class="move-control move-down" type="button" data-move="0,1" aria-label="Move down">↓</button>
+                            <button class="move-control move-right" type="button" data-move="1,0" aria-label="Move right">→</button>
+                            <button class="break-control" id="break-block" type="button">Break memory block <kbd>E</kbd></button>
+                        </div>
                     </div>
                 </div>
-                <p class="game-feedback" id="game-feedback" role="status" aria-live="polite">Complete a challenge to reveal the first CV fragment.</p>
+                <p class="game-feedback" id="game-feedback" role="status" aria-live="polite">The first memory block is waiting on the trail. Click the world, then move with the keyboard or use the controls.</p>
             </section>
 
             <section class="cv-archive" aria-labelledby="archive-title">
                 <div class="cv-archive-heading">
                     <div>
-                        <p class="eyebrow"><span class="eyebrow-index">LOCKED FRAGMENTS</span> / PERSONAL ARCHIVE</p>
-                        <h2 id="archive-title">The CV, piece by piece.</h2>
+                        <p class="eyebrow"><span class="eyebrow-index">MEMORY LOG</span> / PERSONAL ARCHIVE</p>
+                        <h2 id="archive-title">A journey in milestones.</h2>
                     </div>
-                    <p class="archive-status" id="archive-status">0 of 3 fragments unlocked</p>
+                    <p class="archive-status" id="archive-status">0 of 8 memories unlocked</p>
                 </div>
 
-                <div class="cv-fragment-grid">
-                    <article class="cv-fragment" id="cv-education" hidden>
-                        <p class="profile-card-label">FRAGMENT 01 · EDUCATION</p>
-                        <div class="profile-entry">
-                            <div class="profile-entry-heading">
-                                <h3>ADA University</h3>
-                                <span>SEP 2026 — PRESENT</span>
-                            </div>
-                            <p class="profile-entry-detail">BSc, Computer Science</p>
-                            <p>Admitted through olympiad achievements on a state-funded, competition-exempt place.</p>
-                        </div>
-                        <div class="profile-entry">
-                            <div class="profile-entry-heading">
-                                <h3>Firuz Bayramov School No. 22</h3>
-                                <span>SEP 2015 — JUN 2026</span>
-                            </div>
-                            <p class="profile-entry-detail">Secondary education</p>
-                            <p>Completed grade 9 with 267 points and an honors certificate; graduated with a 5.0 / 5.0 academic record.</p>
-                        </div>
-                    </article>
-
-                    <article class="cv-fragment" id="cv-awards" hidden>
-                        <p class="profile-card-label">FRAGMENT 02 · OLYMPIADS & RECOGNITION</p>
-                        <ul class="achievement-list">
-                            <li><strong>Bronze · Selection Round</strong><span>FISO Mathematics · 2023</span></li>
-                            <li><strong>Silver · Global Final</strong><span>FISO Mathematics · Dubai, UAE · 2024</span></li>
-                            <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2025</span></li>
-                            <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2026</span></li>
-                            <li><strong>International round</strong><span>Asia-Pacific Informatics Olympiad (APIO) · 2026</span></li>
-                            <li><strong>Silver</strong><span>ICPC Azerbaijan Qualification · ADA University team · 2026</span></li>
-                            <li><strong>Educator Badge</strong><span>Hour of AI · 2026</span></li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-fragment" id="cv-experience" hidden>
-                        <p class="profile-card-label">FRAGMENT 03 · EXPERIENCE & SKILL TREE</p>
-                        <div class="profile-entry">
-                            <div class="profile-entry-heading">
-                                <h3>ICPC World Finals</h3>
-                                <span>2025</span>
-                            </div>
-                            <p class="profile-entry-detail">Volunteer · Baku</p>
-                            <p>Provided event organization and technical support at the international programming competition.</p>
-                        </div>
-                        <div class="profile-entry">
-                            <div class="profile-entry-heading">
-                                <h3>Hour of AI Education Program</h3>
-                                <span>NOV 2026</span>
-                            </div>
-                            <p class="profile-entry-detail">Team Leader</p>
-                            <p>Led a four-person student team, prepared learning materials, and coordinated with school administration.</p>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Languages & algorithms</h4>
-                            <p>C++, Python, JavaScript, HTML5, CSS3 · Dynamic programming, segment trees, DSU, meet-in-the-middle</p>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Web & engineering</h4>
-                            <p>FastAPI, REST APIs, JSON, Git/GitHub, LEGO MINDSTORMS EV3, digital electronics and breadboards</p>
-                        </div>
-                        <div class="skill-group">
-                            <h4>Tools & spoken languages</h4>
-                            <p>VS Code, PyCharm, Code::Blocks, MinGW/MSYS2, Excel · Azerbaijani (native), English (advanced)</p>
-                        </div>
-                    </article>
+                <div class="memory-feed" id="memory-feed">
+                    <p class="memory-empty" id="memory-empty">Break the first block to add a memory to the log.</p>
                 </div>
+
+                <article class="cv-fragment skill-tree-fragment" id="cv-skills" hidden>
+                    <p class="profile-card-label">FINAL UNLOCK · SKILL TREE</p>
+                    <div class="skill-group">
+                        <h4>Languages</h4>
+                        <div class="skill-tags"><span>C++</span><span>Python</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Algorithms & data structures</h4>
+                        <div class="skill-tags"><span>Dynamic programming</span><span>Segment trees</span><span>DSU</span><span>Meet-in-the-middle</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Web & engineering</h4>
+                        <div class="skill-tags"><span>FastAPI</span><span>REST APIs</span><span>JSON</span><span>Git / GitHub</span><span>LEGO MINDSTORMS EV3</span><span>Digital electronics</span><span>Breadboards</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Tools & spoken languages</h4>
+                        <div class="skill-tags"><span>VS Code</span><span>PyCharm</span><span>Code::Blocks</span><span>MinGW / MSYS2</span><span>Excel</span><span>Azerbaijani · Native</span><span>English · Advanced</span></div>
+                    </div>
+                    <div class="skill-group skill-profile-section">
+                        <h4>Competitive programming profiles</h4>
+                        <div class="skill-profile-grid">
+                            <a class="skill-profile" href="https://codeforces.com/profile/n1cat" target="_blank" rel="noopener noreferrer">
+                                <span class="skill-profile-name"><span class="platform-icon platform-icon-codeforces" aria-hidden="true">CF</span>Codeforces</span>
+                                <span class="skill-profile-rating rank-codeforces">Specialist · 1404</span>
+                                <span class="skill-profile-handle rank-codeforces">n1cat ↗</span>
+                            </a>
+                            <a class="skill-profile" href="https://atcoder.jp/users/Nijat_Shaliyev" target="_blank" rel="noopener noreferrer">
+                                <span class="skill-profile-name"><span class="platform-icon platform-icon-atcoder" aria-hidden="true">At</span>AtCoder</span>
+                                <span class="skill-profile-rating rank-atcoder">823 rated</span>
+                                <span class="skill-profile-handle rank-atcoder">Nijat_Shaliyev ↗</span>
+                            </a>
+                            <a class="skill-profile" href="https://www.codechef.com/users/nicatshaliyev" target="_blank" rel="noopener noreferrer">
+                                <span class="skill-profile-name"><span class="platform-icon platform-icon-codechef" aria-hidden="true">CC</span>CodeChef</span>
+                                <span class="skill-profile-rating rank-codechef">3★ · 1602 rated</span>
+                                <span class="skill-profile-handle rank-codechef">nicatshaliyev ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
             </section>
         </div>
     </main>
+
+    <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
+        <div class="photo-dialog-header">
+            <h2 id="photo-dialog-title">Photo preview</h2>
+            <button class="photo-dialog-close" id="photo-dialog-close" type="button" aria-label="Close photo preview">×</button>
+        </div>
+        <figure>
+            <img id="photo-dialog-image" alt="">
+            <figcaption id="photo-dialog-caption"></figcaption>
+        </figure>
+    </dialog>
 
     <footer class="site-footer">
         <div class="footer-inner">
             <p class="copyright">© 2026 Nijat Shaliyev <span>·</span> Made while learning.</p>
             <nav class="footer-links" aria-label="Social links">
-                <a href="https://github.com/NicatShaliyev/NicatShaliyev.github.io" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="https://www.linkedin.com/in/nijat-shaliyev-200751280/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/NicatShaliyev/NicatShaliyev.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.95.1-.75.4-1.25.73-1.54-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.44-5.29 5.72.42.36.79 1.06.79 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/nijat-shaliyev-200751280/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM6.99 20.45H3.67V9h3.32v11.45zM22.22 0H1.78C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.78 24h20.44c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>
+                </a>
             </nav>
         </div>
     </footer>
