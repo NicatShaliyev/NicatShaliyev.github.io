@@ -4,6 +4,7 @@
 const terminalForm = document.querySelector("#terminal-form");
 const terminalInput = document.querySelector("#terminal-input");
 const terminalLog = document.querySelector("#terminal-log");
+const terminalWindow = document.querySelector(".terminal-window");
 const challengeNumber = document.querySelector("#challenge-number");
 const challengeTitle = document.querySelector("#challenge-title");
 const challengeInstruction = document.querySelector("#challenge-instruction");
@@ -43,6 +44,7 @@ const gameElements = [
     terminalForm,
     terminalInput,
     terminalLog,
+    terminalWindow,
     challengeNumber,
     challengeTitle,
     challengeInstruction,
@@ -71,6 +73,13 @@ if (gameElements.every((element) => element instanceof HTMLElement)) {
         entry.append(commandLine, outputLine);
         terminalLog.append(entry);
         terminalLog.scrollTop = terminalLog.scrollHeight;
+    };
+
+    const replayTerminalSuccessAnimation = () => {
+        terminalWindow.classList.remove("is-success");
+        // Force layout so the animation can restart after each success.
+        void terminalWindow.offsetWidth;
+        terminalWindow.classList.add("is-success");
     };
 
     const updateChallenge = () => {
@@ -152,6 +161,7 @@ if (gameElements.every((element) => element instanceof HTMLElement)) {
         }
 
         appendTerminalEntry(command, `+10 XP. ${challenge.success}`, "success");
+        replayTerminalSuccessAnimation();
         updateChallenge();
     });
 

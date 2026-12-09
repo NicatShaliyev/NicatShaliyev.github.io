@@ -1055,9 +1055,15 @@ h2 {
     max-width: 54rem;
 }
 
+.game-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+}
+
 .game-console {
-    max-width: 62rem;
-    margin-inline: auto;
+    min-width: 0;
 }
 
 .game-overview {
@@ -1134,6 +1140,10 @@ h2 {
     border-radius: 0.45rem;
     background: #0a1116;
     box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 22%);
+}
+
+.terminal-window.is-success {
+    animation: terminal-success 650ms ease-out;
 }
 
 .terminal-topbar {
@@ -1309,9 +1319,11 @@ h2 {
 }
 
 .cv-archive {
-    margin-top: 4.5rem;
-    padding-top: 1.7rem;
-    border-top: 1px solid var(--line);
+    min-width: 0;
+}
+
+.game-layout .cv-fragment-grid {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .cv-archive-heading {
@@ -1395,6 +1407,21 @@ h2 {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes terminal-success {
+    0%,
+    100% {
+        border-color: #36484a;
+        box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 22%);
+        transform: scale(1);
+    }
+
+    45% {
+        border-color: var(--lime);
+        box-shadow: 0 0 1.4rem rgb(215 244 119 / 30%), 0 1.2rem 3rem rgb(0 0 0 / 22%);
+        transform: scale(1.01);
     }
 }
 
@@ -1544,6 +1571,13 @@ h2 {
     }
 }
 
+@media (max-width: 64rem) {
+    .game-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem;
+    }
+}
+
 @media (max-width: 36rem) {
     .content-container,
     .header-inner,
@@ -1674,5 +1708,9 @@ h2 {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+    }
+
+    .terminal-window.is-success {
+        animation: none;
     }
 }

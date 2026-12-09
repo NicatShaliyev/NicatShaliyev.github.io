@@ -37,125 +37,127 @@
             <p class="page-lede">A few commands unlock fragments of my CV. Type anything into the terminal and it will appear as code, but only the active challenge command earns XP. Nothing you type is executed.</p>
         </section>
 
-        <section class="game-console" aria-labelledby="console-title">
-            <div class="game-overview">
-                <div class="active-challenge" aria-live="polite">
-                    <p class="challenge-kicker" id="challenge-number">CHALLENGE 01 / 03</p>
-                    <h2 id="challenge-title">Boot the archive</h2>
-                    <p id="challenge-instruction">Initialize the profile archive to reveal the education record.</p>
-                    <span class="command-chip">COMMAND <code id="challenge-command">init</code></span>
+        <div class="game-layout">
+            <section class="game-console" aria-labelledby="console-title">
+                <div class="game-overview">
+                    <div class="active-challenge" aria-live="polite">
+                        <p class="challenge-kicker" id="challenge-number">CHALLENGE 01 / 03</p>
+                        <h2 id="challenge-title">Boot the archive</h2>
+                        <p id="challenge-instruction">Initialize the profile archive to reveal the education record.</p>
+                        <span class="command-chip">COMMAND <code id="challenge-command">init</code></span>
+                    </div>
+                    <aside class="xp-panel game-xp" aria-label="Game progress">
+                        <span class="xp-label">EXPERIENCE POINTS</span>
+                        <span class="xp-value"><span id="xp-earned">0</span> <small>/ 30</small></span>
+                        <div class="progress-track" id="progress-track" role="progressbar" aria-label="CV fragments unlocked" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+                            <span id="progress-fill"></span>
+                        </div>
+                        <span class="rank-label" id="rank-label">Rank: Archive Guest</span>
+                        <span class="reset-note">XP resets when you reload.</span>
+                    </aside>
                 </div>
-                <aside class="xp-panel game-xp" aria-label="Game progress">
-                    <span class="xp-label">EXPERIENCE POINTS</span>
-                    <span class="xp-value"><span id="xp-earned">0</span> <small>/ 30</small></span>
-                    <div class="progress-track" id="progress-track" role="progressbar" aria-label="CV fragments unlocked" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
-                        <span id="progress-fill"></span>
-                    </div>
-                    <span class="rank-label" id="rank-label">Rank: Archive Guest</span>
-                    <span class="reset-note">XP resets when you reload.</span>
-                </aside>
-            </div>
 
-            <div class="terminal-window">
-                <div class="terminal-topbar">
-                    <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <h2 id="console-title">nijat@portfolio: ~/cv-archive</h2>
-                    <span class="terminal-online">LOCAL SESSION</span>
+                <div class="terminal-window">
+                    <div class="terminal-topbar">
+                        <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <h2 id="console-title">nijat@portfolio: ~/cv-archive</h2>
+                        <span class="terminal-online">LOCAL SESSION</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-log" id="terminal-log" role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions">
+                            <p class="terminal-welcome">Archive locked. Type <code>help</code> to see available commands.</p>
+                        </div>
+                        <form class="terminal-form" id="terminal-form">
+                            <label class="sr-only" for="terminal-input">Type a command or text</label>
+                            <div class="terminal-input-row">
+                                <span class="terminal-prompt" aria-hidden="true">guest@cv:~$</span>
+                                <input id="terminal-input" name="command" type="text" placeholder="Type a command..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                                <button class="terminal-run" type="submit">Run <span aria-hidden="true">↵</span></button>
+                            </div>
+                            <p class="terminal-help">Try <code>help</code>, or enter the active challenge command above.</p>
+                        </form>
+                    </div>
                 </div>
-                <div class="terminal-body">
-                    <div class="terminal-log" id="terminal-log" role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions">
-                        <p class="terminal-welcome">Archive locked. Type <code>help</code> to see available commands.</p>
+                <p class="game-feedback" id="game-feedback" role="status" aria-live="polite">Complete a challenge to reveal the first CV fragment.</p>
+            </section>
+
+            <section class="cv-archive" aria-labelledby="archive-title">
+                <div class="cv-archive-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-index">LOCKED FRAGMENTS</span> / PERSONAL ARCHIVE</p>
+                        <h2 id="archive-title">The CV, piece by piece.</h2>
                     </div>
-                    <form class="terminal-form" id="terminal-form">
-                        <label class="sr-only" for="terminal-input">Type a command or text</label>
-                        <div class="terminal-input-row">
-                            <span class="terminal-prompt" aria-hidden="true">guest@cv:~$</span>
-                            <input id="terminal-input" name="command" type="text" placeholder="Type a command..." autocomplete="off" autocapitalize="off" spellcheck="false">
-                            <button class="terminal-run" type="submit">Run <span aria-hidden="true">↵</span></button>
-                        </div>
-                        <p class="terminal-help">Try <code>help</code>, or enter the active challenge command above.</p>
-                    </form>
+                    <p class="archive-status" id="archive-status">0 of 3 fragments unlocked</p>
                 </div>
-            </div>
-            <p class="game-feedback" id="game-feedback" role="status" aria-live="polite">Complete a challenge to reveal the first CV fragment.</p>
-        </section>
 
-        <section class="cv-archive" aria-labelledby="archive-title">
-            <div class="cv-archive-heading">
-                <div>
-                    <p class="eyebrow"><span class="eyebrow-index">LOCKED FRAGMENTS</span> / PERSONAL ARCHIVE</p>
-                    <h2 id="archive-title">The CV, piece by piece.</h2>
+                <div class="cv-fragment-grid">
+                    <article class="cv-fragment" id="cv-education" hidden>
+                        <p class="profile-card-label">FRAGMENT 01 · EDUCATION</p>
+                        <div class="profile-entry">
+                            <div class="profile-entry-heading">
+                                <h3>ADA University</h3>
+                                <span>SEP 2026 — PRESENT</span>
+                            </div>
+                            <p class="profile-entry-detail">BSc, Computer Science</p>
+                            <p>Admitted through olympiad achievements on a state-funded, competition-exempt place.</p>
+                        </div>
+                        <div class="profile-entry">
+                            <div class="profile-entry-heading">
+                                <h3>Firuz Bayramov School No. 22</h3>
+                                <span>SEP 2015 — JUN 2026</span>
+                            </div>
+                            <p class="profile-entry-detail">Secondary education</p>
+                            <p>Completed grade 9 with 267 points and an honors certificate; graduated with a 5.0 / 5.0 academic record.</p>
+                        </div>
+                    </article>
+
+                    <article class="cv-fragment" id="cv-awards" hidden>
+                        <p class="profile-card-label">FRAGMENT 02 · OLYMPIADS & RECOGNITION</p>
+                        <ul class="achievement-list">
+                            <li><strong>Bronze · Selection Round</strong><span>FISO Mathematics · 2023</span></li>
+                            <li><strong>Silver · Global Final</strong><span>FISO Mathematics · Dubai, UAE · 2024</span></li>
+                            <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2025</span></li>
+                            <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2026</span></li>
+                            <li><strong>International round</strong><span>Asia-Pacific Informatics Olympiad (APIO) · 2026</span></li>
+                            <li><strong>Silver</strong><span>ICPC Azerbaijan Qualification · ADA University team · 2026</span></li>
+                            <li><strong>Educator Badge</strong><span>Hour of AI · 2026</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="cv-fragment" id="cv-experience" hidden>
+                        <p class="profile-card-label">FRAGMENT 03 · EXPERIENCE & SKILL TREE</p>
+                        <div class="profile-entry">
+                            <div class="profile-entry-heading">
+                                <h3>ICPC World Finals</h3>
+                                <span>2025</span>
+                            </div>
+                            <p class="profile-entry-detail">Volunteer · Baku</p>
+                            <p>Provided event organization and technical support at the international programming competition.</p>
+                        </div>
+                        <div class="profile-entry">
+                            <div class="profile-entry-heading">
+                                <h3>Hour of AI Education Program</h3>
+                                <span>NOV 2026</span>
+                            </div>
+                            <p class="profile-entry-detail">Team Leader</p>
+                            <p>Led a four-person student team, prepared learning materials, and coordinated with school administration.</p>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Languages & algorithms</h4>
+                            <p>C++, Python, JavaScript, HTML5, CSS3 · Dynamic programming, segment trees, DSU, meet-in-the-middle</p>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Web & engineering</h4>
+                            <p>FastAPI, REST APIs, JSON, Git/GitHub, LEGO MINDSTORMS EV3, digital electronics and breadboards</p>
+                        </div>
+                        <div class="skill-group">
+                            <h4>Tools & spoken languages</h4>
+                            <p>VS Code, PyCharm, Code::Blocks, MinGW/MSYS2, Excel · Azerbaijani (native), English (advanced)</p>
+                        </div>
+                    </article>
                 </div>
-                <p class="archive-status" id="archive-status">0 of 3 fragments unlocked</p>
-            </div>
-
-            <div class="cv-fragment-grid">
-                <article class="cv-fragment" id="cv-education" hidden>
-                    <p class="profile-card-label">FRAGMENT 01 · EDUCATION</p>
-                    <div class="profile-entry">
-                        <div class="profile-entry-heading">
-                            <h3>ADA University</h3>
-                            <span>SEP 2026 — PRESENT</span>
-                        </div>
-                        <p class="profile-entry-detail">BSc, Computer Science</p>
-                        <p>Admitted through olympiad achievements on a state-funded, competition-exempt place.</p>
-                    </div>
-                    <div class="profile-entry">
-                        <div class="profile-entry-heading">
-                            <h3>Firuz Bayramov School No. 22</h3>
-                            <span>SEP 2015 — JUN 2026</span>
-                        </div>
-                        <p class="profile-entry-detail">Secondary education</p>
-                        <p>Completed grade 9 with 267 points and an honors certificate; graduated with a 5.0 / 5.0 academic record.</p>
-                    </div>
-                </article>
-
-                <article class="cv-fragment" id="cv-awards" hidden>
-                    <p class="profile-card-label">FRAGMENT 02 · OLYMPIADS & RECOGNITION</p>
-                    <ul class="achievement-list">
-                        <li><strong>Bronze · Selection Round</strong><span>FISO Mathematics · 2023</span></li>
-                        <li><strong>Silver · Global Final</strong><span>FISO Mathematics · Dubai, UAE · 2024</span></li>
-                        <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2025</span></li>
-                        <li><strong>Bronze</strong><span>Republic Subject Olympiad (RFO), Informatics · 2026</span></li>
-                        <li><strong>International round</strong><span>Asia-Pacific Informatics Olympiad (APIO) · 2026</span></li>
-                        <li><strong>Silver</strong><span>ICPC Azerbaijan Qualification · ADA University team · 2026</span></li>
-                        <li><strong>Educator Badge</strong><span>Hour of AI · 2026</span></li>
-                    </ul>
-                </article>
-
-                <article class="cv-fragment" id="cv-experience" hidden>
-                    <p class="profile-card-label">FRAGMENT 03 · EXPERIENCE & SKILL TREE</p>
-                    <div class="profile-entry">
-                        <div class="profile-entry-heading">
-                            <h3>ICPC World Finals</h3>
-                            <span>2025</span>
-                        </div>
-                        <p class="profile-entry-detail">Volunteer · Baku</p>
-                        <p>Provided event organization and technical support at the international programming competition.</p>
-                    </div>
-                    <div class="profile-entry">
-                        <div class="profile-entry-heading">
-                            <h3>Hour of AI Education Program</h3>
-                            <span>NOV 2026</span>
-                        </div>
-                        <p class="profile-entry-detail">Team Leader</p>
-                        <p>Led a four-person student team, prepared learning materials, and coordinated with school administration.</p>
-                    </div>
-                    <div class="skill-group">
-                        <h4>Languages & algorithms</h4>
-                        <p>C++, Python, JavaScript, HTML5, CSS3 · Dynamic programming, segment trees, DSU, meet-in-the-middle</p>
-                    </div>
-                    <div class="skill-group">
-                        <h4>Web & engineering</h4>
-                        <p>FastAPI, REST APIs, JSON, Git/GitHub, LEGO MINDSTORMS EV3, digital electronics and breadboards</p>
-                    </div>
-                    <div class="skill-group">
-                        <h4>Tools & spoken languages</h4>
-                        <p>VS Code, PyCharm, Code::Blocks, MinGW/MSYS2, Excel · Azerbaijani (native), English (advanced)</p>
-                    </div>
-                </article>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
